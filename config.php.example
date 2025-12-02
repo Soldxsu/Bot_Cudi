@@ -1,0 +1,60 @@
+<?php
+// Configuración del servidor de correo
+if (!defined('IMAP_SERVER')) define('IMAP_SERVER', '{imap.gmail.com:993/imap/ssl}INBOX');
+if (!defined('IMAP_USERNAME')) define('IMAP_USERNAME', 'tu-email@gmail.com');
+if (!defined('IMAP_PASSWORD')) define('IMAP_PASSWORD', 'tu-contraseña-app'); 
+
+if (!defined('FROM_EMAIL')) define('FROM_EMAIL', 'tu-email@gmail.com');
+if (!defined('FROM_NAME')) define('FROM_NAME', 'CUDI Bot');
+
+// Configuración SMTP para envío de correos
+if (!defined('SMTP_HOST')) define('SMTP_HOST', 'smtp.gmail.com');
+if (!defined('SMTP_USERNAME')) define('SMTP_USERNAME', 'tu-email@gmail.com');
+if (!defined('SMTP_PASSWORD')) define('SMTP_PASSWORD', 'tu-contraseña-app');
+if (!defined('SMTP_PORT')) define('SMTP_PORT', 587);
+
+$keywords = [
+    'invitados' => 'CONSULTA MAS DE 2 INVITADXS',
+    'diploma' => 'CONSULTA SOBRE DIPLOS UBA',
+    'ceremonia' => 'SUGERENCIA DE RESPUESTA PARA QUIENES NO QUIEREN /PUEDEN ASISTIR A LA CEREMONIA',
+    'cbc' => 'CONSULTAS CBC',
+    'inicio clases' => 'INICIO DE CLASES CBC',
+    'inscripciones diplomatura' => 'INSCRIPCIONES CERRADAS DIPLOS',
+    'diplomatura utn' => 'COMUNICADO DIPLOS UBA',
+    'enfermeria' => 'INSCRIPCIONES CERRADAS ENFERMERIA',
+    'programacion' => 'INSCRIPCIONES PROGRAMACION',
+    'biotecnologia' => 'INSCRIPCIONES CERRADAS BIOTECNOLOGIA',
+    'certificado diplomatura' => 'PEDIDOS DE CERTIFICADOS DIPLOMATURAS',
+    'siu' => 'INGRESO AL SIU',
+    'requisitos ingreso' => 'REQUISITOS DE INGRESO',
+    'documentacion' => 'ENTREGA DE DOC CBC',
+    'mayores de 25' => 'INFO MAYORES DE 25 SIN SECUNDARIO',
+    'ciu unpaz' => 'INFO CIU UNPAZ',
+    'ciu unahur' => 'INFO CPU UNAHUR MATERIAS',
+    'ci unqui' => 'INFO CI UNQUI',
+    'curso nivelacion' => 'INFO CURSO DE NIVELACION UTN',
+    'equivalencias uba' => 'EQUIVALENCIAS UBA',
+    'equivalencias utn' => 'EQUIVALENCIAS UTN',
+    'equivalencias unahur' => 'EQUIVALENCIAS UNAHUR',
+    'equivalencias unq' => 'EQUIVALENCIAS UNQ',
+    'equivalencias unpaz' => 'EQUIVALENCIAS UNPAZ',
+    'oferta academica' => 'OFERTA ACADEMICA Y FECHAS DE PREINSCRIPCION',
+    'cv' => 'RECEPCION DE CV',
+    'obstetricia' => 'PREINSCRIPCIONES UNAHUR 2025',
+    'inscripciones cerradas' => 'INSCRIPCIONES CERRADAS',
+    'videojuegos' => 'INS CERRADAS VIDEOJUEGOS  2025',
+    'reinscripciones' => 'REINSCRIPCIONES UNAHUR 2025',
+    'recursar' => 'RECURSAR CBC',
+    'preinscripcion enfermeria' => 'PREINSCRIPCIONES ENFERMERIA 2025',
+    'inscripcion abierta enfermeria' => 'INSCRIPCIONES ABIERTAS ENFERMERIA',
+    'inscripcion abierta biotecnologia' => 'INSCRIPCIONES ABIERTAS BIOTECNOLOGIA',
+];
+
+// Normalizar títulos de respuestas para que coincidan con la lógica de CudiBot
+foreach ($keywords as $k => $v) {
+    $v = preg_replace('/[^A-Z0-9\s\/]/u', '', strtoupper($v));
+    $keywords[$k] = trim($v);
+}
+
+?>
+

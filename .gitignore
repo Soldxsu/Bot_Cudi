@@ -1,0 +1,46 @@
+# Archivos de configuración con credenciales
+config.php
+conexion.php
+db.php
+admin_pass.php
+
+# Logs
+logs_admin.txt
+logs_auto.txt
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Composer
+/vendor/
+composer.lock
+
+# Archivos de configuración local
+auto_config.json
+diplomaturas_info.php
+
+# Archivos de debug (opcional, descomentar si no quieres subirlos)
+# debug_*.php
+# test_*.php
+# verificar_*.php
+
+# Archivos de migración (ya aplicados)
+# migrate_*.sql
+# remove_*.sql
+

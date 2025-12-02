@@ -1,0 +1,18 @@
+<?php
+// Definir constantes de la base de datos
+if (!defined('DB_HOST')) define('DB_HOST', 'localhost');
+if (!defined('DB_USER')) define('DB_USER', 'tu_usuario');
+if (!defined('DB_PASS')) define('DB_PASS', 'tu_contraseña');
+if (!defined('DB_NAME')) define('DB_NAME', 'bot_cudi');
+
+$host = DB_HOST;
+$user = DB_USER;
+$pass = DB_PASS;
+$db   = DB_NAME;
+
+$conn = mysqli_connect($host, $user, $pass, $db);
+if (!$conn) {
+    die("Error de conexión: " . mysqli_connect_error());
+}
+?>
+
